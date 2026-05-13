@@ -907,7 +907,7 @@ input:checked + .slider:before {
 .analysis-item span {
     flex: 1;
     font-size: 0.95rem;
-    color: inherit;
+    color: #0a0e1a;
     line-height: 1.5;
 }
 
