@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🛡️ Phishing Website Detection System</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <i class="fas fa-shield-halved icon-shield"></i>
+                <h1>Phishing Detection System</h1>
+                <p class="subtitle">Real-time URL Security Analysis with Triple API Protection</p>
+            </div>
+            <div class="theme-toggle">
+                <i class="fas fa-moon" id="themeIcon"></i>
+                <label class="switch">
+                    <input type="checkbox" id="themeSwitch">
+                    <span class="slider"></span>
+                </label>
+            </div>
+        </header>
+
+        <main>
+            <!-- Input Section -->
+            <div class="input-section">
+                <div class="url-input-wrapper">
+                    <i class="fas fa-link input-icon"></i>
+                    <input 
+                        type="text" 
+                        id="urlInput" 
+                        placeholder="Enter website URL to check (e.g., https://example.com)"
+                        autocomplete="off"
+                    >
+                    <button id="checkButton" class="check-btn">
+                        <i class="fas fa-search"></i>
+                        <span>Check Website</span>
+                    </button>
+                </div>
+                <div class="url-examples">
+                    <span>Quick Test:</span>
+                    <button class="example-btn safe-btn" data-url="https://google.com">
+                        <i class="fas fa-check-circle"></i> Safe
+                    </button>
+                    <button class="example-btn suspicious-btn" data-url="http://paypa1-secure.com/login">
+                        <i class="fas fa-exclamation-triangle"></i> Suspicious
+                    </button>
+                    <button class="example-btn phishing-btn" data-url="http://verify-account.tk/secure">
+                        <i class="fas fa-times-circle"></i> Phishing
+                    </button>
+                </div>
+                <div class="api-indicators" id="apiIndicators">
+                    <span class="api-badge" id="vtBadge">
+                        <span class="api-dot"></span> VirusTotal
+                    </span>
+                    <span class="api-badge" id="gsbBadge">
+                        <span class="api-dot"></span> Google Safe Browsing
+                    </span>
+                    <span class="api-badge" id="whoisBadge">
+                        <span class="api-dot"></span> WHOIS
+                    </span>
+                </div>
+            </div>
+
+            <!-- Loading Section -->
+            <div id="loadingSection" class="loading-section hidden">
+                <div class="loader">
+                    <div class="spinner"></div>
+                </div>
+                <p class="loading-text">Performing comprehensive security analysis...</p>
+                <div class="analysis-steps">
+                    <div class="step" id="step1">
+                        <i class="fas fa-spinner fa-spin"></i>
+                        <span>Checking URL structure & patterns (11-point analysis)</span>
+                    </div>
+                    <div class="step" id="step2">
+                        <i class="fas fa-circle"></i>
+                        <span>Scanning with VirusTotal (65+ security vendors)</span>
+                    </div>
+                    <div class="step" id="step3">
+                        <i class="fas fa-circle"></i>
+                        <span>Google Safe Browsing threat detection</span>
+                    </div>
+                    <div class="step" id="step4">
+                        <i class="fas fa-circle"></i>
+                        <span>Verifying domain registration & age (WHOIS)</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Results Section -->
+            <div id="resultsSection" class="results-section hidden">
+                <!-- Risk Score Meter -->
+                <div class="risk-meter-container">
+                    <h2>Security Risk Assessment</h2>
+                    <div class="meter-wrapper">
+                        <div class="meter">
+                            <div class="meter-fill" id="meterFill"></div>
+                            <div class="meter-score" id="meterScore">0%</div>
+                        </div>
+                        <div class="meter-labels">
+                            <span class="label-safe">Safe (0-39)</span>
+                            <span class="label-suspicious">Suspicious (40-69)</span>
+                            <span class="label-phishing">Phishing (70-100)</span>
+                        </div>
+                    </div>
+                    <div class="result-badge" id="resultBadge">
+                        <i class="fas fa-shield-halved"></i>
+                        <span id="resultText">Analyzing...</span>
+                    </div>
+                    <p class="result-details" id="resultDetails"></p>
+                </div>
+
+                <!-- Quick Stats Grid -->
+                <div class="details-grid">
+                    <div class="detail-card">
+                        <i class="fas fa-chart-bar"></i>
+                        <h3>Risk Score</h3>
+                        <div class="detail-value" id="securityScore">-</div>
+                    </div>
+                    <div class="detail-card">
+                        <i class="fas fa-globe"></i>
+                        <h3>Domain</h3>
+                        <div class="detail-value" id="domainName">-</div>
+                    </div>
+                    <div class="detail-card">
+                        <i class="fas fa-clock"></i>
+                        <h3>Analysis Time</h3>
+                        <div class="detail-value" id="analysisTime">-</div>
+                    </div>
+                    <div class="detail-card">
+                        <i class="fas fa-shield-halved"></i>
+                        <h3>APIs Used</h3>
+                        <div class="detail-value" id="apisUsed">-</div>
+                    </div>
+                </div>
+
+                <!-- Detailed Analysis -->
+                <div class="detailed-analysis">
+                    <h3>Detailed Security Analysis Report</h3>
+                    <div class="analysis-items" id="analysisItems">
+                        <!-- Dynamically populated -->
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="action-buttons">
+                    <button id="newScanBtn" class="btn-secondary">
+                        <i class="fas fa-redo"></i> New Scan
+                    </button>
+                    <button id="shareResultBtn" class="btn-secondary">
+                        <i class="fas fa-share-alt"></i> Share Results
+                    </button>
+                    <button id="copyReportBtn" class="btn-secondary">
+                        <i class="fas fa-copy"></i> Copy Report
+                    </button>
+                </div>
+            </div>
+
+            <!-- History Section -->
+            <div class="history-section" id="historySection">
+                <div class="history-header">
+                    <h3><i class="fas fa-history"></i> Recent Scans</h3>
+                    <button id="clearHistory" class="btn-clear">
+                        <i class="fas fa-trash"></i> Clear History
+                    </button>
+                </div>
+                <div class="history-list" id="historyList">
+                    <p class="no-history">No recent scans - Start by checking a URL above</p>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>🛡️ Protected by VirusTotal • Google Safe Browsing • WHOIS | All Systems Active</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
